@@ -1,0 +1,419 @@
+/* =============================================
+   COSMOS – Space Explorer Dashboard
+   style.css  (Bootstrap 5 edition)
+   ============================================= */
+
+/* ---- Variables ---- */
+:root {
+  --bg:         #0d1117;
+  --bg-sidebar: #111827;
+  --bg-card:    #161d2e;
+  --bg-card2:   #1a2236;
+  --accent:     #6366f1;
+  --accent2:    #a78bfa;
+  --border:      #8d9eb6;
+  --text:       #f0f4ff;
+  --muted:      #8b9ab4;
+  --sidebar-w:  260px;
+  --header-h:   70px;
+  --green:      #22c55e;
+  --purple:     #a855f7;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+}
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+.cosmos-sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  z-index: 200;
+  transition: transform .3s ease;
+}
+
+.cosmos-sidebar.sidebar-hidden {
+  transform: translateX(-100%);
+}
+
+.brand-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #6366f1, #a78bfa);
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #818cf8, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Nav links */
+.cosmos-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+  margin-bottom: 2px;
+}
+.cosmos-sidebar .nav-link:hover {
+  background: var(--bg-card);
+  color: var(--text);
+}
+.cosmos-sidebar .nav-link.active {
+  background: linear-gradient(90deg, rgba(99,102,241,.25), transparent);
+  color: var(--accent2);
+  border-left: 3px solid var(--accent);
+}
+
+/* User area */
+.sidebar-user {
+  cursor: pointer;
+  transition: background .2s;
+}
+.sidebar-user:hover { background: var(--bg-card2); }
+
+.user-avatar {
+  width: 34px; height: 34px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.cosmos-header {
+  left: var(--sidebar-w);
+  background: rgba(17,24,39,.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  height: var(--header-h);
+}
+
+.header-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #818cf8, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-badge {
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--border);
+}
+
+.live-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 6px var(--green);
+  animation: pulse 2s infinite;
+  display: inline-block;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .4; }
+}
+
+/* =============================================
+   MAIN WRAP
+   ============================================= */
+.main-wrap {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--header-h);
+  min-height: calc(100vh - var(--header-h));
+}
+
+/* =============================================
+   SECTIONS
+   ============================================= */
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+/* =============================================
+   CARDS
+   ============================================= */
+.cosmos-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.stat-box {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+}
+
+.detail-box {
+  background: var(--bg-card2);
+}
+
+/* =============================================
+   APOD
+   ============================================= */
+.date-input-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.cosmos-date-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: .85rem;
+}
+.cosmos-date-input::-webkit-calendar-picker-indicator {
+  filter: invert(.6);
+  cursor: pointer;
+}
+
+.apod-media-wrap {
+  height: 500px;
+  padding: 0;
+  background: var(--bg-card2);
+}
+
+.apod-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 16px;
+}
+
+.apod-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 16px;
+}
+
+.apod-placeholder {
+  height: 100%;
+  min-height: 300px;
+}
+
+.apod-overlay {
+  background: linear-gradient(to top, rgba(0,0,0,.8), transparent);
+  opacity: 0;
+  transition: opacity .3s;
+  border-radius: 16px;
+}
+.apod-media-wrap:hover .apod-overlay { opacity: 1; }
+
+.apod-info-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.apod-explanation {
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* =============================================
+   LAUNCHES
+   ============================================= */
+.featured-card {
+  background: rgba(30, 41, 59, .5);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 0;
+}
+.featured-card:hover { border-color: rgba(99,102,241,.4); }
+
+.featured-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.badge-featured {
+  background: rgba(99,102,241,.2);
+  color: var(--accent2);
+  border: 1px solid rgba(99,102,241,.4);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.countdown-box {
+  background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(167,139,250,.15));
+  border: 1px solid rgba(99,102,241,.3);
+}
+
+.featured-img-wrap { min-height: 300px; }
+.featured-img { border-radius: 0 24px 24px 0; }
+
+/* Launch cards */
+.launch-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+  height: 100%;
+  display: flex; flex-direction: column;
+}
+.launch-card:hover { transform: translateY(-4px); border-color: rgba(99,102,241,.5); }
+
+.launch-card-img {
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+  background: var(--bg-card2);
+  display: flex; align-items: center; justify-content: center;
+}
+.launch-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .3s;
+}
+.launch-card:hover .launch-card-img img { transform: scale(1.05); }
+
+.launch-status {
+  position: absolute; top: 10px; right: 10px;
+  border-radius: 20px; padding: 3px 10px;
+  font-size: .72rem; font-weight: 700;
+}
+
+.launch-card-body { padding: 16px; flex: 1; }
+.launch-card-title { font-weight: 700; font-size: .92rem; line-height: 1.3; margin-bottom: 10px; }
+.launch-card-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; gap: 8px;
+}
+
+/* =============================================
+   PLANETS
+   ============================================= */
+.planets-selector { scrollbar-width: thin; }
+
+.planet-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  cursor: pointer;
+  min-width: 110px;
+  transition: border-color .2s, transform .2s, background .2s;
+}
+.planet-card:hover {
+  border-color: var(--planet-color, var(--accent));
+  transform: translateY(-4px);
+}
+.planet-card.active {
+  border-color: var(--planet-color, var(--accent));
+  background: rgba(99,102,241,.1);
+}
+
+.planet-img-wrap { height: 70px; display: flex; align-items: center; justify-content: center; }
+.planet-thumb-img { width: 60px; height: 60px; object-fit: contain; transition: transform .2s; }
+.planet-card:hover .planet-thumb-img { transform: scale(1.1); }
+.planet-thumb-name { font-size: .85rem; font-weight: 600; }
+
+.planet-detail-img {
+  width: 160px; height: 160px;
+  object-fit: contain;
+}
+
+/* Comparison table */
+.cosmos-table {
+  color: var(--text);
+  font-size: .85rem;
+  margin-bottom: 0;
+}
+.cosmos-table thead th {
+  background: var(--bg-card2);
+  border-color: var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+.cosmos-table tbody td {
+  border-color: var(--border);
+  padding: 12px 16px;
+}
+.cosmos-table tbody tr { transition: background .15s; }
+.cosmos-table tbody tr:hover { background: rgba(99,102,241,.05); }
+.cosmos-table tbody tr.table-active { background: rgba(99,102,241,.1) !important; }
+
+.sticky-col {
+  position: sticky; left: 0;
+  background: var(--bg-card);
+  z-index: 1;
+}
+
+.planet-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  display: inline-block; vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Type badges */
+.badge-terrestrial { background: rgba(249,115,22,.2); color: #fb923c; border: 1px solid rgba(249,115,22,.3); }
+.badge-gas         { background: rgba(168,85,247,.2);  color: #c084fc; border: 1px solid rgba(168,85,247,.3); }
+.badge-ice         { background: rgba(6,182,212,.2);   color: #22d3ee; border: 1px solid rgba(6,182,212,.3); }
+
+/* =============================================
+   UTILITIES
+   ============================================= */
+.x-small { font-size: .72rem; }
+.text-purple { color: var(--purple) !important; }
+
+.btn-primary  { background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover { background: #4f46e5; border-color: #4f46e5; }
+
+.fav-btn.favorited i { color: #e11d48; }
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 991.98px) {
+  .cosmos-sidebar { transform: translateX(-100%); }
+  .cosmos-sidebar.show { transform: translateX(0); }
+  .cosmos-header { left: 0; }
+  .main-wrap { margin-left: 0; }
+}
